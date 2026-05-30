@@ -1,0 +1,87 @@
+/* --- style.qss --- */
+
+/* Mengatur background utama dan font */
+QWidget {
+    background-color: #323437;
+    color: #d1d0c5;
+    /* Font monospace adalah kunci tampilan ala terminal/typing test */
+    font-family: 'Consolas', 'Courier New', monospace; 
+}
+
+/* Mengatur teks judul */
+QLabel {
+    color: #e2b714; /* Menggunakan warna kuning Monkeytype untuk judul */
+}
+
+/* Mengatur kotak input (QLineEdit) */
+QLineEdit {
+    background-color: #2c2e31; /* Sedikit lebih gelap dari background utama */
+    color: #e2b714; /* Teks yang diketik berwarna kuning */
+    border: 2px solid #646669; /* Border abu-abu redup */
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 16px;
+}
+
+/* Efek saat input box sedang diketik */
+QLineEdit:focus {
+    border: 2px solid #e2b714;
+    background-color: #323437;
+}
+
+/* Mengatur tombol utama agar minimalis dan flat */
+QPushButton {
+    background-color: transparent;
+    color: #646669;
+    border: 2px solid #646669;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Efek saat kursor berada di atas tombol */
+QPushButton:hover {
+    background-color: #d1d0c5;
+    color: #323437;
+    border: 2px solid #d1d0c5;
+}
+
+/* Efek saat tombol diklik */
+QPushButton:pressed {
+    background-color: #646669;
+    border: 2px solid #646669;
+}
+
+/* Tombol khusus yang di-set rata dengan teks (seperti tombol "Belum punya akun?") */
+QPushButton[flat="true"] {
+    background-color: transparent;
+    border: none;
+    color: #646669;
+    font-weight: normal;
+}
+
+QPushButton[flat="true"]:hover {
+    color: #d1d0c5;
+    background-color: transparent;
+}
+
+/* Kotak Pesan (QMessageBox) bergaya dark mode */
+QMessageBox {
+    background-color: #323437;
+}
+
+QMessageBox QLabel {
+    color: #d1d0c5;
+}
+
+QMessageBox QPushButton {
+    background-color: #e2b714;
+    color: #323437;
+    border: none;
+    min-width: 80px;
+}
+
+QMessageBox QPushButton:hover {
+    background-color: #f2c724;
+}

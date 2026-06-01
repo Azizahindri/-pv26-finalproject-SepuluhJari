@@ -19,20 +19,20 @@ class HistoryView(QWidget):
 
     def setup_ui(self):
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(40, 20, 40, 20)
-        main_layout.setSpacing(12)
+        main_layout.setContentsMargins(40, 25, 40, 25)
+        main_layout.setSpacing(18)
 
-        # Baris atas
         top_bar = QHBoxLayout()
-        self.back_btn = QPushButton("← Kembali")
+        self.back_btn = QPushButton("← Kembali ke Menu")
         self.back_btn.setObjectName("backBtn")
-        self.back_btn.setFixedWidth(110)
+        self.back_btn.setFixedWidth(150)
         self.back_btn.clicked.connect(self.back_to_menu.emit)
         top_bar.addWidget(self.back_btn)
 
-        title = QLabel("Dasbor Riwayat Latihan")
+        title = QLabel(" Kinerja & Riwayat Latihan")
         title.setObjectName("pageTitle")
         title.setAlignment(Qt.AlignCenter)
+        title.setStyleSheet("font-size: 22px; font-weight: bold; color: #e2b714;")
         top_bar.addWidget(title, stretch=1)
 
         self.export_csv_btn = QPushButton("📄 Ekspor CSV")
@@ -48,108 +48,122 @@ class HistoryView(QWidget):
         top_bar.addWidget(self.export_pdf_btn)
         main_layout.addLayout(top_bar)
 
-        # Kartu ringkasan statistik
         summary_frame = QFrame()
         summary_frame.setObjectName("summaryFrame")
-        summary_layout = QHBoxLayout(summary_frame)
-        summary_layout.setSpacing(0)
 
-        self._total_val = self._make_summary_card(summary_layout, "Total Sesi", "0")
-        self._bestwpm_val = self._make_summary_card(summary_layout, "WPM Terbaik", "0.0")
-        self._avgacc_val = self._make_summary_card(summary_layout, "Rata-rata Akurasi", "0.0%")
+        summary_layout = QHBoxLayout(summary_frame)
+        summary_layout.setSpacing(30)
+
+        self._total_val = self._make_summary_card(summary_layout, " Total Sesi", "0")
+        self._bestwpm_val = self._make_summary_card(summary_layout, " WPM Terbaik", "0.0")
+        self._avgacc_val = self._make_summary_card(summary_layout, " Rata-rata Akurasi", "0.0%")
         main_layout.addWidget(summary_frame)
 
-        # Baris pencarian dan filter
         filter_row = QHBoxLayout()
-        filter_row.setSpacing(8)
-
-        search_lbl = QLabel("🔍")
-        filter_row.addWidget(search_lbl)
+        filter_row.setSpacing(12)
 
         self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText("Cari berdasarkan kutipan atau penulis...")
+        self.search_input.setPlaceholderText("    Cari berdasarkan User, Kutipan, atau Penulis...")
         self.search_input.textChanged.connect(self._apply_filter)
         filter_row.addWidget(self.search_input, stretch=2)
 
         self.sort_combo = QComboBox()
         self.sort_combo.addItems([
-            "Urutkan: Terbaru",
-            "Urutkan: WPM Tertinggi",
-            "Urutkan: WPM Terendah",
-            "Urutkan: Akurasi Tertinggi",
+            " Urutkan: Terbaru",
+            " Urutkan: WPM Tertinggi",
+            " Urutkan: WPM Terendah",
+            " Urutkan: Akurasi Tertinggi",
         ])
-        self.sort_combo.currentIndexChanged.connect(self._apply_sort)
-        self.sort_combo.setFixedWidth(210)
+        self.sort_combo.setFixedWidth(220)
         filter_row.addWidget(self.sort_combo)
 
-        self.delete_btn = QPushButton("🗑 Hapus Terpilih")
+        self.delete_btn = QPushButton("Hapus Terpilih")
         self.delete_btn.setObjectName("deleteBtn")
         self.delete_btn.setFixedWidth(140)
         self.delete_btn.clicked.connect(self._on_delete)
         filter_row.addWidget(self.delete_btn)
         main_layout.addLayout(filter_row)
 
-        # QTableView dengan QStandardItemModel + QSortFilterProxyModel
         self.table_model = QStandardItemModel()
         self.table_model.setHorizontalHeaderLabels(
-            ["No", "WPM", "Akurasi (%)", "Durasi (s)", "Penulis", "Kutipan", "Waktu"]
+            ["No", " User", " WPM", " Akurasi (%)", " Durasi (s)", " Penulis", " Kutipan", " Waktu"]
         )
 
         self.proxy_model = QSortFilterProxyModel()
         self.proxy_model.setSourceModel(self.table_model)
         self.proxy_model.setFilterCaseSensitivity(Qt.CaseInsensitive)
-        # Filter mencakup kolom Kutipan (5) dan Penulis (4)
-        self.proxy_model.setFilterKeyColumn(-1)
+        self.proxy_model.setFilterKeyColumn(-1) 
 
         self.table_view = QTableView()
         self.table_view.setModel(self.proxy_model)
         self.table_view.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.table_view.setEditTriggers(QAbstractItemView.NoEditTriggers)
-        self.table_view.setSortingEnabled(True)
-        self.table_view.horizontalHeader().setStretchLastSection(False)
-        self.table_view.horizontalHeader().setSectionResizeMode(5, QHeaderView.Stretch)
+        self.table_view.setSortingEnabled(False) 
+        
+        header = self.table_view.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeToContents)
+        header.setSectionResizeMode(6, QHeaderView.Stretch) 
+        
         self.table_view.verticalHeader().setVisible(False)
         self.table_view.setAlternatingRowColors(True)
         self.table_view.setObjectName("historyTable")
         main_layout.addWidget(self.table_view)
 
     def _make_summary_card(self, parent_layout, label_text, default_val):
-        col = QVBoxLayout()
+        card_box = QWidget()
+        col = QVBoxLayout(card_box)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(4)
         col.setAlignment(Qt.AlignCenter)
+        
         val = QLabel(default_val)
-        val.setObjectName("summaryValue")
         val.setAlignment(Qt.AlignCenter)
-        val.setFont(QFont("Consolas", 20, QFont.Bold))
+        val.setFont(QFont("Segoe UI", 24, QFont.Bold))
+        val.setStyleSheet("color: #e2b714; background: transparent;") 
+        
         lbl = QLabel(label_text)
-        lbl.setObjectName("summaryLabel")
         lbl.setAlignment(Qt.AlignCenter)
+        lbl.setStyleSheet("color: #646669; font-size: 13px; font-weight: bold; background: transparent;")
+        
         col.addWidget(val)
         col.addWidget(lbl)
+        
         parent_layout.addStretch()
-        parent_layout.addLayout(col)
+        parent_layout.addWidget(card_box)
+        parent_layout.addStretch()
         return val
 
     def load_sessions(self, sessions):
-        # sessions: (id, wpm, accuracy, duration, quote_text, author, played_at)
         self.table_model.removeRows(0, self.table_model.rowCount())
         self._session_ids = []
+        
         for i, row in enumerate(sessions):
-            sid, wpm, accuracy, duration, quote_text, author, played_at = row
+            sid, username, wpm, accuracy, duration, quote_text, author, played_at = row
             self._session_ids.append(sid)
+            
+            display_quote = quote_text if len(quote_text) <= 50 else quote_text[:50] + "..."
+            
             items = [
-                QStandardItem(str(i + 1)),
+                QStandardItem(str(i + 1)), 
+                QStandardItem(str(username)),
                 QStandardItem(f"{wpm:.1f}"),
                 QStandardItem(f"{accuracy:.1f}"),
                 QStandardItem(str(duration)),
                 QStandardItem(author),
-                QStandardItem(quote_text[:55] + ("..." if len(quote_text) > 55 else "")),
+                QStandardItem(display_quote),
                 QStandardItem(str(played_at)),
             ]
-            # Simpan session_id asli di kolom No sebagai UserRole
+            
             items[0].setData(sid, Qt.UserRole)
+            items[6].setData(quote_text, Qt.UserRole)  
+            
             for item in items:
                 item.setTextAlignment(Qt.AlignCenter)
+            
+            items[1].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
             items[5].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+            items[6].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+            
             self.table_model.appendRow(items)
 
     def update_summary(self, total, best_wpm, avg_acc):
@@ -158,17 +172,9 @@ class HistoryView(QWidget):
         self._avgacc_val.setText(f"{avg_acc:.1f}%")
 
     def _apply_filter(self, text):
-        self.proxy_model.setFilterFixedString(text)
 
-    def _apply_sort(self, index):
-        sort_map = {
-            0: (6, Qt.DescendingOrder),
-            1: (1, Qt.DescendingOrder),
-            2: (1, Qt.AscendingOrder),
-            3: (2, Qt.DescendingOrder),
-        }
-        col, order = sort_map.get(index, (6, Qt.DescendingOrder))
-        self.table_view.sortByColumn(col, order)
+        self.proxy_model.setFilterKeyColumn(-1)
+        self.proxy_model.setFilterFixedString(text)
 
     def _on_delete(self):
         indexes = self.table_view.selectionModel().selectedRows()
@@ -177,7 +183,7 @@ class HistoryView(QWidget):
             return
         confirm = QMessageBox.question(
             self, "Konfirmasi Hapus",
-            f"Yakin ingin menghapus {len(indexes)} sesi terpilih?",
+            f"💡 Yakin ingin menghapus {len(indexes)} sesi latihan terpilih?",
             QMessageBox.Yes | QMessageBox.No
         )
         if confirm == QMessageBox.Yes:
@@ -186,3 +192,30 @@ class HistoryView(QWidget):
                 item = self.table_model.item(src.row(), 0)
                 if item:
                     self.delete_session_requested.emit(item.data(Qt.UserRole))
+
+    def get_currently_visible_data(self):
+        """Mengambil data yang saat ini lolos filter/pencarian langsung dari tampilan tabel"""
+        visible_data = []
+        
+        for row in range(self.proxy_model.rowCount()):
+            proxy_index_no = self.proxy_model.index(row, 0)
+            src_index_no = self.proxy_model.mapToSource(proxy_index_no)
+            item_no = self.table_model.item(src_index_no.row(), 0)
+            sid = item_no.data(Qt.UserRole) if item_no else None
+            
+            proxy_index_quote = self.proxy_model.index(row, 6)
+            src_index_quote = self.proxy_model.mapToSource(proxy_index_quote)
+            item_quote = self.table_model.item(src_index_quote.row(), 6)
+            quote_text = item_quote.data(Qt.UserRole) if item_quote else proxy_index_quote.data(Qt.DisplayRole)
+
+            username = self.proxy_model.index(row, 1).data(Qt.DisplayRole)
+            wpm = self.proxy_model.index(row, 2).data(Qt.DisplayRole)
+            accuracy = self.proxy_model.index(row, 3).data(Qt.DisplayRole)
+            duration = self.proxy_model.index(row, 4).data(Qt.DisplayRole)
+            author = self.proxy_model.index(row, 5).data(Qt.DisplayRole)
+            played_at = self.proxy_model.index(row, 7).data(Qt.DisplayRole)
+            
+            ordered_row = (sid, username, wpm, accuracy, duration, quote_text, author, played_at)
+            visible_data.append(ordered_row)
+            
+        return visible_data

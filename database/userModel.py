@@ -43,7 +43,6 @@ class UserModel:
             return False, "Username atau password salah!"
     
     def get_user_id(self, username):
-        # Ambil ID user berdasarkan username untuk diteruskan ke kontroler lain
         cursor = self.conn.cursor()
         cursor.execute('SELECT id FROM users WHERE username=?', (username,))
         result = cursor.fetchone()

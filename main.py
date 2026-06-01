@@ -12,12 +12,10 @@ from controller.history_controller import HistoryController
 if __name__ == "__main__":
     app = QApplication(sys.argv)
 
-    # Load tema gelap sebagai default
     try:
         with open("style_dark.qss", "r") as f:
             app.setStyleSheet(f.read())
     except FileNotFoundError:
-        # Fallback ke style.qss lama jika ada
         try:
             with open("style.qss", "r") as f:
                 app.setStyleSheet(f.read())
@@ -28,7 +26,6 @@ if __name__ == "__main__":
     typing_model = TypingModel()
     main_window = MainView()
 
-    # Inisialisasi kontroler dengan user_id=None dulu, akan diupdate setelah login
     typing_ctrl = TypingController(
         view=main_window,
         typing_view=main_window.typing_view,
@@ -46,7 +43,6 @@ if __name__ == "__main__":
 
     user_controller = UserController(model=db_model, view=main_window)
 
-    # Callback: setelah login berhasil, update user_id di semua kontroler
     def on_login_success(user_id, username):
         typing_ctrl.user_id = user_id
         typing_ctrl.username = username

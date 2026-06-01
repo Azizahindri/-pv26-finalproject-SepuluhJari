@@ -20,34 +20,29 @@ class RegisterView(QWidget):
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        # Input Username
         self.username_input = QLineEdit()
         self.username_input.setPlaceholderText("Username")
         self.username_input.setFixedWidth(300)
         layout.addWidget(self.username_input)
 
-        # Input Password
         self.password_input = QLineEdit()
         self.password_input.setPlaceholderText("Password")
         self.password_input.setEchoMode(QLineEdit.Password)
         self.password_input.setFixedWidth(300)
         layout.addWidget(self.password_input)
 
-        # Input Konfirmasi Password
         self.confirm_input = QLineEdit()
         self.confirm_input.setPlaceholderText("Konfirmasi Password")
         self.confirm_input.setEchoMode(QLineEdit.Password)
         self.confirm_input.setFixedWidth(300)
         layout.addWidget(self.confirm_input)
     
-        # Tombol Register
         register_btn = QPushButton("Daftar Akun")
         register_btn.setStyleSheet("background-color: #e2b714; color: #323437; padding: 8px; font-weight: bold; border-radius: 6px;")
         register_btn.clicked.connect(self._on_register_clicked)
         register_btn.setFixedWidth(300)
         layout.addWidget(register_btn)
 
-        #tombol login
         login_btn = QPushButton("Sudah punya akun? Login")
         login_btn.setFlat(True)
         login_btn.setStyleSheet("background-color: transparent; color: #646669; border: 2px solid #646669; padding: 8px; font-weight: bold; border-radius: 6px;")

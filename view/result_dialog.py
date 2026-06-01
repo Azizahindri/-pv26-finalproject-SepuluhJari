@@ -17,14 +17,12 @@ class ResultDialog(QDialog):
         layout.setContentsMargins(30, 25, 30, 25)
         layout.setSpacing(16)
 
-        # Judul
         title = QLabel("🎉  Latihan Selesai!")
         title.setAlignment(Qt.AlignCenter)
         title.setObjectName("dialogTitle")
         title.setFont(QFont("Consolas", 16, QFont.Bold))
         layout.addWidget(title)
 
-        # Frame statistik hasil
         result_frame = QFrame()
         result_frame.setObjectName("resultFrame")
         stats_layout = QHBoxLayout(result_frame)
@@ -48,7 +46,6 @@ class ResultDialog(QDialog):
             stats_layout.addLayout(col)
         layout.addWidget(result_frame)
 
-        # Pesan motivasi berdasarkan WPM
         if wpm >= 60:
             msg = "Luar biasa! Kamu mengetik sangat cepat! 🔥"
         elif wpm >= 40:
@@ -62,7 +59,6 @@ class ResultDialog(QDialog):
         msg_lbl.setObjectName("motivMsg")
         layout.addWidget(msg_lbl)
 
-        # Tombol: Main Lagi atau Menu Utama
         btn_row = QHBoxLayout()
         again_btn = QPushButton("🔄  Main Lagi")
         again_btn.setObjectName("accentBtn")

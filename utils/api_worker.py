@@ -11,7 +11,6 @@ class QuoteApiWorker(QThread):
     API_URL = "https://quotes.liupurnomo.com/api/quotes/random"
 
     def run(self):
-        # Method ini berjalan di thread terpisah agar UI tidak freeze
         try:
             req = urllib.request.Request(
                 self.API_URL,
@@ -21,7 +20,6 @@ class QuoteApiWorker(QThread):
                 raw = response.read().decode("utf-8")
                 data = json.loads(raw)
 
-            # Response API: {"status": "SUCCESS", "data": {"text": "...", "author": "..."}}
             quote_data = data.get("data", {})
             text = quote_data.get("text", "").strip()
             author = quote_data.get("author", "Tidak diketahui").strip()

@@ -21,7 +21,7 @@ class TypingView(QWidget):
         self.current_author = ""
         self.is_running = False
         self._last_wpm = 0.0
-        self.time_limit = 10  # batas waktu dalam detik
+        self.time_limit = 10 
         self.setup_ui()
 
     def setup_ui(self):
@@ -29,7 +29,6 @@ class TypingView(QWidget):
         main_layout.setContentsMargins(80, 30, 80, 30)
         main_layout.setSpacing(0)
 
-        # Top bar
         top_bar = QHBoxLayout()
         self.back_btn = QPushButton("← Kembali")
         self.back_btn.setObjectName("backBtn")
@@ -50,7 +49,6 @@ class TypingView(QWidget):
         main_layout.addLayout(top_bar)
         main_layout.addSpacing(24)
 
-        # Stats
         stats_frame = QFrame()
         stats_frame.setObjectName("statsFrame")
         stats_layout = QHBoxLayout(stats_frame)
@@ -78,7 +76,6 @@ class TypingView(QWidget):
         main_layout.addWidget(stats_frame)
         main_layout.addSpacing(8)
 
-        # Progress bar
         self.progress_bar = QProgressBar()
         self.progress_bar.setTextVisible(False)
         self.progress_bar.setFixedHeight(4)
@@ -86,14 +83,12 @@ class TypingView(QWidget):
         main_layout.addWidget(self.progress_bar)
         main_layout.addSpacing(20)
 
-        # Author
         self.author_label = QLabel("Memuat kutipan dari API...")
         self.author_label.setAlignment(Qt.AlignCenter)
         self.author_label.setObjectName("authorLabel")
         main_layout.addWidget(self.author_label)
         main_layout.addSpacing(16)
 
-        # Quote display (monkeytype style)
         self.quote_display = QTextEdit()
         self.quote_display.setReadOnly(True)
         self.quote_display.setObjectName("quoteDisplay")
@@ -103,7 +98,6 @@ class TypingView(QWidget):
         main_layout.addWidget(self.quote_display)
         main_layout.addSpacing(16)
 
-        # Input field
         self.input_field = QTextEdit()
         self.input_field.setFixedHeight(80)
         self.input_field.setObjectName("inputField")
@@ -113,7 +107,6 @@ class TypingView(QWidget):
         main_layout.addWidget(self.input_field)
         main_layout.addSpacing(12)
 
-        # Reset button
         reset_row = QHBoxLayout()
         reset_row.addStretch()
         self.reset_btn = QPushButton("⟳  Reset")
@@ -186,7 +179,7 @@ class TypingView(QWidget):
             self.is_running = False
             total_seconds = self.elapsed_timer.elapsed() / 1000.0
             final_seconds = max(int(total_seconds), 1)
-            # Pakai _last_wpm dari tick terakhir, bukan hitung ulang
+
             wpm = self._last_wpm if self._last_wpm > 0 else self._calc_wpm(len(typed), total_seconds)
             self.session_finished.emit(wpm, accuracy, final_seconds, self.current_quote, self.current_author)
 
@@ -234,7 +227,7 @@ class TypingView(QWidget):
                 self.input_field.setEnabled(False)
                 self.session_finished.emit(wpm, accuracy, self.time_limit, self.current_quote, self.current_author)
             else:
-                # Update countdown
+
                 self._update_timer_display(int(remaining) + 1)
                 typed = self.input_field.toPlainText()
                 if elapsed_seconds > 0:

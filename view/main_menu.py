@@ -15,7 +15,6 @@ class MainMenuView(QWidget):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
 
-        # Tombol tema pojok kanan atas
         top_bar = QHBoxLayout()
         top_bar.setContentsMargins(20, 14, 20, 0)
         top_bar.addStretch()
@@ -27,7 +26,6 @@ class MainMenuView(QWidget):
         top_bar.addWidget(self.theme_btn)
         outer.addLayout(top_bar)
 
-        # Konten tengah
         center = QVBoxLayout()
         center.setAlignment(Qt.AlignCenter)
         center.setSpacing(14)

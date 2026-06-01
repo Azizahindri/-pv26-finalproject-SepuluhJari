@@ -5,15 +5,11 @@ class UserController:
         self.model = model
         self.view = view
 
-        # Callback yang akan diisi oleh main.py setelah login berhasil
-        # agar typing_controller dan history_controller mendapat user_id
         self.on_login_success = None
 
-        # Navigasi Login ↔ Register
         self.view.login_view.switch_to_register.connect(self.view.show_register)
         self.view.register_view.switch_to_login.connect(self.view.show_login)
-
-        # Proses form login dan register
+  
         self.view.login_view.login_requested.connect(self.handle_login)
         self.view.register_view.register_requested.connect(self.handle_register)
 
@@ -25,7 +21,6 @@ class UserController:
         success, message = self.model.authenticate(username, password)
         if success:
             user_id = self.model.get_user_id(username)
-            # Beritahu kontroler lain siapa yang baru login
             if self.on_login_success:
                 self.on_login_success(user_id, username)
             self.view.login_view.clear_inputs()

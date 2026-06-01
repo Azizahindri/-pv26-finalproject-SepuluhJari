@@ -2,19 +2,20 @@ import csv
 from datetime import datetime
 
 def export_to_csv(sessions, filename):
-    # sessions: list of (id, wpm, accuracy, duration, quote_text, author, played_at)
     with open(filename, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["No", "WPM", "Akurasi (%)", "Durasi (detik)", "Penulis", "Kutipan", "Waktu"])
+        writer.writerow(["No", "User", "WPM", "Akurasi (%)", "Durasi (detik)", "Penulis", "Kutipan", "Waktu"])
+        
         for i, row in enumerate(sessions, 1):
             writer.writerow([
                 i,
-                f"{row[1]:.1f}",
-                f"{row[2]:.1f}",
-                row[3],
-                row[5],
-                row[4],
-                row[6]
+                row[1],
+                f"{float(row[2]):.1f}", 
+                f"{float(row[3]):.1f}",
+                row[4],  
+                row[6],  
+                row[5],  
+                row[7]   
             ])
     return filename
 
@@ -32,26 +33,28 @@ def export_to_pdf(sessions, username, filename):
         styles = getSampleStyleSheet()
         elements = []
 
-        elements.append(Paragraph(f"Laporan Latihan Mengetik - {username}", styles["Title"]))
+        elements.append(Paragraph(f"Laporan Global Leaderboard Latihan Mengetik", styles["Title"]))
         elements.append(Paragraph(
             f"Dicetak: {datetime.now().strftime('%d/%m/%Y %H:%M')}",
             styles["Normal"]
         ))
         elements.append(Spacer(1, 20))
 
-        headers = ["No", "WPM", "Akurasi (%)", "Durasi (s)", "Penulis", "Waktu"]
+        headers = ["No", "User", "WPM", "Akurasi (%)", "Durasi (s)", "Penulis", "Waktu"]
         table_data = [headers]
+        
         for i, row in enumerate(sessions, 1):
             table_data.append([
                 str(i),
-                f"{row[1]:.1f}",
-                f"{row[2]:.1f}",
-                str(row[3]),
-                str(row[5]),
-                str(row[6])
+                str(row[1]),            
+                f"{float(row[2]):.1f}", 
+                f"{float(row[3]):.1f}",  
+                str(row[4]),            
+                str(row[6]),             
+                str(row[7])              
             ])
 
-        table = Table(table_data, colWidths=[30, 50, 70, 60, 100, 130])
+        table = Table(table_data, colWidths=[25, 75, 45, 65, 50, 95, 125])
         table.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2b714")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#323437")),
@@ -60,6 +63,9 @@ def export_to_pdf(sessions, username, filename):
             ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
             ("FONTSIZE", (0, 0), (-1, -1), 8),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("ALIGN", (0, 0), (-1, -1), "CENTER"), 
+            ("ALIGN", (1, 1), (1, -1), "LEFT"),    
+            ("ALIGN", (5, 1), (5, -1), "LEFT"),   
         ]))
         elements.append(table)
         doc.build(elements)

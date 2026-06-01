@@ -17,13 +17,11 @@ class MainView(QMainWindow):
         self.resize(1080, 720)
         self.setMinimumSize(800, 560)
 
-        # Widget pusat sebagai container QStackedWidget
         central = QWidget()
         self.setCentralWidget(central)
 
         self.stacked_widget = QStackedWidget(central)
 
-        # Semua halaman/view didaftarkan ke stacked widget
         self.login_view = LoginView()
         self.register_view = RegisterView()
         self.mainmenu_View = MainMenuView()
@@ -40,7 +38,6 @@ class MainView(QMainWindow):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.stacked_widget)
 
-        # Status bar wajib: menampilkan nama & NIM semua anggota (tidak bisa diedit)
         status_bar = QStatusBar()
         self.setStatusBar(status_bar)
         status_bar.showMessage(
@@ -48,23 +45,19 @@ class MainView(QMainWindow):
         )
         status_bar.setFixedHeight(26)
 
-        # Menu bar wajib
         self._setup_menu_bar()
 
-        # Simpan referensi tema aktif
         self._current_theme = "dark"
 
     def _setup_menu_bar(self):
         menu_bar = self.menuBar()
 
-        # Menu File
         file_menu = menu_bar.addMenu("File")
         exit_action = QAction("Keluar", self)
         exit_action.setShortcut("Ctrl+Q")
         exit_action.triggered.connect(self.close)
         file_menu.addAction(exit_action)
 
-        # Menu Tema (fitur tambahan: dark/light mode)
         theme_menu = menu_bar.addMenu("Tema")
         self.dark_action = QAction("🌙 Mode Gelap", self)
         self.dark_action.triggered.connect(lambda: self._apply_theme("dark"))
@@ -74,7 +67,6 @@ class MainView(QMainWindow):
         self.light_action.triggered.connect(lambda: self._apply_theme("light"))
         theme_menu.addAction(self.light_action)
 
-        # Menu Help
         help_menu = menu_bar.addMenu("Help")
         about_action = QAction("Tentang Aplikasi", self)
         about_action.triggered.connect(self._show_about)
@@ -104,7 +96,6 @@ class MainView(QMainWindow):
             "Final Project — Pemrograman Visual 2025/2026"
         )
 
-    # Navigasi antar halaman via QStackedWidget
     def show_login(self):
         self.stacked_widget.setCurrentWidget(self.login_view)
 

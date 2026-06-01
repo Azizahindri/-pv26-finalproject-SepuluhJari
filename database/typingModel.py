@@ -57,3 +57,12 @@ class TypingModel:
     def delete_session(self, session_id):
         with self.conn:
             self.conn.execute('DELETE FROM sessions WHERE id=?', (session_id,))
+
+    def get_all_sessions_global(self):
+        """Mengambil data riwayat latihan dari SEMUA user tanpa filter user_id"""
+        cursor = self.conn.cursor()
+        cursor.execute('''
+            SELECT id, username, wpm, accuracy, duration, quote_text, author, played_at 
+            FROM sessions
+        ''')
+        return cursor.fetchall()

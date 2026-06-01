@@ -1,44 +1,62 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton
 from PySide6.QtCore import Qt, Signal
 
 class MainMenuView(QWidget):
     play_requested = Signal()
     leaderboard_requested = Signal()
     logout_requested = Signal()
+    theme_toggle_requested = Signal()
 
     def __init__(self):
         super().__init__()
         self.setup_ui()
 
     def setup_ui(self):
-        layout = QVBoxLayout(self)
-        layout.setAlignment(Qt.AlignCenter)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
 
-        title = QLabel("Menu Utama")
-        title.setStyleSheet("font-size: 26px; font-weight: bold; margin-bottom: 30px;")
+        # Tombol tema pojok kanan atas
+        top_bar = QHBoxLayout()
+        top_bar.setContentsMargins(20, 14, 20, 0)
+        top_bar.addStretch()
+        self.theme_btn = QPushButton("🌙 / ☀️")
+        self.theme_btn.setObjectName("backBtn")
+        self.theme_btn.setFixedWidth(80)
+        self.theme_btn.setToolTip("Ganti Mode Gelap / Terang")
+        self.theme_btn.clicked.connect(self.theme_toggle_requested.emit)
+        top_bar.addWidget(self.theme_btn)
+        outer.addLayout(top_bar)
+
+        # Konten tengah
+        center = QVBoxLayout()
+        center.setAlignment(Qt.AlignCenter)
+        center.setSpacing(14)
+
+        title = QLabel("SepuluhJari")
+        title.setObjectName("pageTitle")
+        title.setStyleSheet("font-size: 36px; font-weight: bold; letter-spacing: 2px;")
         title.setAlignment(Qt.AlignCenter)
-        layout.addWidget(title)
+        center.addWidget(title)
 
-        # Tombol Main
-        play_btn = QPushButton("Main")
-        play_btn.setMinimumHeight(40)
-        play_btn.setFixedWidth(300)
-        play_btn.setStyleSheet("background-color: #e2b714; color: #323437; padding: 10px; font-weight: bold; border-radius: 8px;")
-        play_btn.clicked.connect(self.play_requested.emit)
-        layout.addWidget(play_btn)
+        sub = QLabel("Latihan mengetik 10 jari")
+        sub.setObjectName("authorLabel")
+        sub.setAlignment(Qt.AlignCenter)
+        center.addWidget(sub)
+        center.addSpacing(30)
 
-        # Tombol Leaderboard
-        leaderboard_btn = QPushButton("Leaderboard")
-        leaderboard_btn.setMinimumHeight(40)
-        leaderboard_btn.setFixedWidth(300)
-        leaderboard_btn.setStyleSheet("background-color: transparent; color: #646669; border: 2px solid #646669; padding: 10px; font-weight: bold; border-radius: 8px;")
-        leaderboard_btn.clicked.connect(self.leaderboard_requested.emit)
-        layout.addWidget(leaderboard_btn)
+        for text, obj_name, signal in [
+            ("Main", "accentBtn", self.play_requested),
+            ("Leaderboard", "", self.leaderboard_requested),
+            ("Keluar", "deleteBtn", self.logout_requested),
+        ]:
+            btn = QPushButton(text)
+            btn.setMinimumHeight(44)
+            btn.setFixedWidth(300)
+            if obj_name:
+                btn.setObjectName(obj_name)
+            btn.clicked.connect(signal.emit)
+            center.addWidget(btn, alignment=Qt.AlignCenter)
 
-        # Tombol Keluar 
-        exit_btn = QPushButton("Keluar")
-        exit_btn.setMinimumHeight(40)
-        exit_btn.setFixedWidth(300)
-        exit_btn.setStyleSheet("background-color: transparent; color: #ca4754; border: 2px solid #ca4754; padding: 10px; font-weight: bold; border-radius: 8px;")
-        exit_btn.clicked.connect(self.logout_requested.emit)
-        layout.addWidget(exit_btn)
+        outer.addStretch()
+        outer.addLayout(center)
+        outer.addStretch()

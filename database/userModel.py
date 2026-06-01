@@ -41,3 +41,10 @@ class UserModel:
             return True, f"Selamat datang, {username}!"
         else:
             return False, "Username atau password salah!"
+    
+    def get_user_id(self, username):
+        # Ambil ID user berdasarkan username untuk diteruskan ke kontroler lain
+        cursor = self.conn.cursor()
+        cursor.execute('SELECT id FROM users WHERE username=?', (username,))
+        result = cursor.fetchone()
+        return result[0] if result else None

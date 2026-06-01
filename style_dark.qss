@@ -1,0 +1,298 @@
+/* ===== GLOBAL ===== */
+QWidget {
+    background-color: #323437;
+    color: #d1d0c5;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+QMainWindow {
+    background-color: #323437;
+}
+
+/* ===== MENU BAR ===== */
+QMenuBar {
+    background-color: #2c2e31;
+    color: #d1d0c5;
+    border-bottom: 1px solid #3a3d41;
+}
+QMenuBar::item:selected {
+    background-color: #e2b714;
+    color: #323437;
+}
+QMenu {
+    background-color: #2c2e31;
+    color: #d1d0c5;
+    border: 1px solid #3a3d41;
+}
+QMenu::item:selected {
+    background-color: #e2b714;
+    color: #323437;
+}
+
+/* ===== STATUS BAR ===== */
+QStatusBar {
+    background-color: #2c2e31;
+    color: #646669;
+    font-size: 11px;
+}
+
+/* ===== LABEL ===== */
+QLabel {
+    color: #d1d0c5;
+}
+QLabel#pageTitle {
+    font-size: 20px;
+    font-weight: bold;
+    color: #e2b714;
+}
+
+/* ===== INPUT ===== */
+QLineEdit {
+    background-color: #2c2e31;
+    color: #e2b714;
+    border: 2px solid #646669;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 15px;
+}
+QLineEdit:focus {
+    border: 2px solid #e2b714;
+    background-color: #323437;
+}
+
+/* ===== TOMBOL UMUM ===== */
+QPushButton {
+    background-color: transparent;
+    color: #646669;
+    border: 2px solid #646669;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #d1d0c5;
+    color: #323437;
+    border: 2px solid #d1d0c5;
+}
+QPushButton:pressed {
+    background-color: #646669;
+    border: 2px solid #646669;
+}
+QPushButton:disabled {
+    color: #3a3d41;
+    border-color: #3a3d41;
+}
+
+/* Tombol flat (register/login link) */
+QPushButton[flat="true"] {
+    background-color: transparent;
+    border: none;
+    color: #646669;
+    font-weight: normal;
+}
+QPushButton[flat="true"]:hover {
+    color: #d1d0c5;
+    background-color: transparent;
+}
+
+/* Tombol aksen kuning */
+QPushButton#accentBtn {
+    background-color: #e2b714;
+    color: #323437;
+    border: none;
+}
+QPushButton#accentBtn:hover {
+    background-color: #f2c724;
+}
+
+/* Tombol kembali/reset */
+QPushButton#backBtn {
+    background-color: transparent;
+    color: #646669;
+    border: 1px solid #646669;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+QPushButton#backBtn:hover {
+    color: #d1d0c5;
+    border-color: #d1d0c5;
+    background-color: transparent;
+}
+
+/* Tombol ekspor */
+QPushButton#exportBtn {
+    background-color: transparent;
+    color: #e2b714;
+    border: 2px solid #e2b714;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+QPushButton#exportBtn:hover {
+    background-color: #e2b714;
+    color: #323437;
+}
+
+/* Tombol hapus merah */
+QPushButton#deleteBtn {
+    background-color: transparent;
+    color: #ca4754;
+    border: 2px solid #ca4754;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+QPushButton#deleteBtn:hover {
+    background-color: #ca4754;
+    color: #ffffff;
+}
+
+/* ===== MESSAGE BOX ===== */
+QMessageBox {
+    background-color: #323437;
+}
+QMessageBox QLabel {
+    color: #d1d0c5;
+}
+QMessageBox QPushButton {
+    background-color: #e2b714;
+    color: #323437;
+    border: none;
+    min-width: 80px;
+}
+QMessageBox QPushButton:hover {
+    background-color: #f2c724;
+}
+
+/* ===== AREA LATIHAN ===== */
+QFrame#statsFrame {
+    background-color: #2c2e31;
+    border-radius: 10px;
+    padding: 8px;
+    min-height: 80px;
+    max-height: 100px;
+}
+QLabel#statValue {
+    font-size: 26px;
+    font-weight: bold;
+    color: #e2b714;
+}
+QLabel#statLabel {
+    font-size: 11px;
+    color: #646669;
+}
+QLabel#authorLabel {
+    color: #646669;
+    font-style: italic;
+    font-size: 12px;
+}
+
+QTextEdit#quoteDisplay {
+    background-color: #2c2e31;
+    border: 1px solid #3a3d41;
+    border-radius: 8px;
+    padding: 10px;
+    color: #646669;
+}
+QTextEdit#inputField {
+    background-color: #2c2e31;
+    border: 2px solid #646669;
+    border-radius: 8px;
+    padding: 10px;
+    color: #e2b714;
+}
+QTextEdit#inputField:focus {
+    border: 2px solid #e2b714;
+}
+
+QProgressBar#typingProgress {
+    background-color: #2c2e31;
+    border-radius: 3px;
+    border: none;
+}
+QProgressBar#typingProgress::chunk {
+    background-color: #e2b714;
+    border-radius: 3px;
+}
+
+/* ===== DASBOR RIWAYAT ===== */
+QFrame#summaryFrame {
+    background-color: #2c2e31;
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 90px;
+    max-height: 110px;
+}
+QLabel#summaryValue {
+    color: #e2b714;
+}
+QLabel#summaryLabel {
+    color: #646669;
+    font-size: 11px;
+}
+
+QTableView#historyTable {
+    background-color: #2c2e31;
+    alternate-background-color: #323437;
+    border: 1px solid #3a3d41;
+    border-radius: 8px;
+    gridline-color: #3a3d41;
+    selection-background-color: #e2b714;
+    selection-color: #323437;
+}
+QHeaderView::section {
+    background-color: #2c2e31;
+    color: #e2b714;
+    padding: 6px;
+    border: none;
+    border-bottom: 2px solid #e2b714;
+    font-weight: bold;
+}
+
+/* ===== DIALOG HASIL ===== */
+QLabel#dialogTitle {
+    color: #e2b714;
+}
+QFrame#resultFrame {
+    background-color: #2c2e31;
+    border-radius: 8px;
+    padding: 10px;
+}
+QLabel#resultValue {
+    color: #e2b714;
+}
+QLabel#resultLabel {
+    color: #646669;
+    font-size: 11px;
+}
+QLabel#motivMsg {
+    color: #d1d0c5;
+    font-size: 13px;
+}
+
+/* ===== COMBOBOX ===== */
+QComboBox {
+    background-color: #2c2e31;
+    color: #d1d0c5;
+    border: 1px solid #646669;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+QComboBox::drop-down { border: none; }
+QComboBox QAbstractItemView {
+    background-color: #2c2e31;
+    color: #d1d0c5;
+    selection-background-color: #e2b714;
+    selection-color: #323437;
+}
+
+/* ===== SCROLLBAR ===== */
+QScrollBar:vertical {
+    background: #2c2e31;
+    width: 7px;
+}
+QScrollBar::handle:vertical {
+    background: #646669;
+    border-radius: 3px;
+    min-height: 20px;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }

@@ -35,7 +35,8 @@ class TypingModel:
             'SELECT id, wpm, accuracy, duration, quote_text, author, played_at FROM sessions WHERE user_id=? ORDER BY played_at DESC',
             (user_id,)
         )
-        return cursor.fetchall()
+        result = cursor.fetchone()
+        return result[0] if result else None
 
     def get_best_wpm(self, user_id):
         cursor = self.conn.cursor()
@@ -59,10 +60,11 @@ class TypingModel:
             self.conn.execute('DELETE FROM sessions WHERE id=?', (session_id,))
 
     def get_all_sessions_global(self):
-        """Mengambil data riwayat latihan dari SEMUA user tanpa filter user_id"""
+        """Mengambil data riwayat latihan dari SEMUA user tanpa filter user_id, termasuk full_name"""
         cursor = self.conn.cursor()
         cursor.execute('''
-            SELECT id, username, wpm, accuracy, duration, quote_text, author, played_at 
-            FROM sessions
+            SELECT s.id, s.username, s.wpm, s.accuracy, s.duration, s.quote_text, s.author, s.played_at, u.full_name
+            FROM sessions s
+            JOIN users u ON s.user_id = u.id
         ''')
         return cursor.fetchall()

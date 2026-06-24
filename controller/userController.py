@@ -28,8 +28,8 @@ class UserController:
         else:
             self.view.show_message("Gagal", message, is_error=True)
 
-    def handle_register(self, username, password, confirm_password):
-        if not username or not password or not confirm_password:
+    def handle_register(self, full_name, username, password, confirm_password):
+        if not username or not password or not confirm_password or not full_name:
             self.view.show_message("Error", "Semua kolom wajib diisi!", is_error=True)
             return
 
@@ -37,7 +37,7 @@ class UserController:
             self.view.show_message("Error", "Password dan Konfirmasi tidak cocok!", is_error=True)
             return
 
-        success, message = self.model.register(username, password)
+        success, message = self.model.register(username, password, full_name)
         if success:
             self.view.show_message("Sukses", message)
             self.view.register_view.clear_inputs()

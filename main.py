@@ -30,6 +30,7 @@ if __name__ == "__main__":
         view=main_window,
         typing_view=main_window.typing_view,
         model=typing_model,
+        user_model=db_model,
         user_id=None,
         username=None,
     )
@@ -37,6 +38,7 @@ if __name__ == "__main__":
         view=main_window,
         history_view=main_window.history_view,
         model=typing_model,
+        user_model=db_model,
         user_id=None,
         username=None,
     )

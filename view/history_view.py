@@ -86,7 +86,7 @@ class HistoryView(QWidget):
 
         self.table_model = QStandardItemModel()
         self.table_model.setHorizontalHeaderLabels(
-            ["No", " User", " WPM", " Akurasi (%)", " Durasi (s)", " Penulis", " Kutipan", " Waktu"]
+            ["No", " User", " Nama Lengkap", " WPM", " Akurasi (%)", " Durasi (s)", " Penulis", " Kutipan", " Waktu"]
         )
 
         self.proxy_model = QSortFilterProxyModel()
@@ -102,7 +102,7 @@ class HistoryView(QWidget):
         
         header = self.table_view.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(6, QHeaderView.Stretch) 
+        header.setSectionResizeMode(7, QHeaderView.Stretch)  # Kutipan: index 6 -> 7
         
         self.table_view.verticalHeader().setVisible(False)
         self.table_view.setAlternatingRowColors(True)
@@ -138,7 +138,7 @@ class HistoryView(QWidget):
         self._session_ids = []
         
         for i, row in enumerate(sessions):
-            sid, username, wpm, accuracy, duration, quote_text, author, played_at = row
+            sid, username, wpm, accuracy, duration, quote_text, author, played_at, full_name = row
             self._session_ids.append(sid)
             
             display_quote = quote_text if len(quote_text) <= 50 else quote_text[:50] + "..."
@@ -146,6 +146,7 @@ class HistoryView(QWidget):
             items = [
                 QStandardItem(str(i + 1)), 
                 QStandardItem(str(username)),
+                QStandardItem(str(full_name) if full_name else "-"),
                 QStandardItem(f"{wpm:.1f}"),
                 QStandardItem(f"{accuracy:.1f}"),
                 QStandardItem(str(duration)),
@@ -155,14 +156,15 @@ class HistoryView(QWidget):
             ]
             
             items[0].setData(sid, Qt.UserRole)
-            items[6].setData(quote_text, Qt.UserRole)  
+            items[7].setData(quote_text, Qt.UserRole)  
             
             for item in items:
                 item.setTextAlignment(Qt.AlignCenter)
             
             items[1].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
-            items[5].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
-            items[6].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+            items[2].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)  # full_name
+            items[6].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)  # author: 5 -> 6
+            items[7].setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)  # kutipan: 6 -> 7
             
             self.table_model.appendRow(items)
 
@@ -203,19 +205,20 @@ class HistoryView(QWidget):
             item_no = self.table_model.item(src_index_no.row(), 0)
             sid = item_no.data(Qt.UserRole) if item_no else None
             
-            proxy_index_quote = self.proxy_model.index(row, 6)
+            proxy_index_quote = self.proxy_model.index(row, 7)
             src_index_quote = self.proxy_model.mapToSource(proxy_index_quote)
-            item_quote = self.table_model.item(src_index_quote.row(), 6)
+            item_quote = self.table_model.item(src_index_quote.row(), 7)
             quote_text = item_quote.data(Qt.UserRole) if item_quote else proxy_index_quote.data(Qt.DisplayRole)
 
             username = self.proxy_model.index(row, 1).data(Qt.DisplayRole)
-            wpm = self.proxy_model.index(row, 2).data(Qt.DisplayRole)
-            accuracy = self.proxy_model.index(row, 3).data(Qt.DisplayRole)
-            duration = self.proxy_model.index(row, 4).data(Qt.DisplayRole)
-            author = self.proxy_model.index(row, 5).data(Qt.DisplayRole)
-            played_at = self.proxy_model.index(row, 7).data(Qt.DisplayRole)
+            full_name = self.proxy_model.index(row, 2).data(Qt.DisplayRole)
+            wpm = self.proxy_model.index(row, 3).data(Qt.DisplayRole)
+            accuracy = self.proxy_model.index(row, 4).data(Qt.DisplayRole)
+            duration = self.proxy_model.index(row, 5).data(Qt.DisplayRole)
+            author = self.proxy_model.index(row, 6).data(Qt.DisplayRole)
+            played_at = self.proxy_model.index(row, 8).data(Qt.DisplayRole)
             
-            ordered_row = (sid, username, wpm, accuracy, duration, quote_text, author, played_at)
+            ordered_row = (sid, username, full_name, wpm, accuracy, duration, quote_text, author, played_at)
             visible_data.append(ordered_row)
             
         return visible_data

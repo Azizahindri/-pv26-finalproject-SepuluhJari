@@ -9,13 +9,13 @@ def export_to_csv(sessions, filename):
         for i, row in enumerate(sessions, 1):
             writer.writerow([
                 i,
-                row[1],
-                f"{float(row[2]):.1f}", 
-                f"{float(row[3]):.1f}",
-                row[4],  
-                row[6],  
-                row[5],  
-                row[7]   
+                row[1],                  
+                f"{float(row[3]):.1f}",  
+                f"{float(row[4]):.1f}",  
+                row[5],                 
+                row[7],                 
+                row[6],                 
+                row[8]                  
             ])
     return filename
 
@@ -46,12 +46,12 @@ def export_to_pdf(sessions, username, filename):
         for i, row in enumerate(sessions, 1):
             table_data.append([
                 str(i),
-                str(row[1]),            
-                f"{float(row[2]):.1f}", 
-                f"{float(row[3]):.1f}",  
-                str(row[4]),            
-                str(row[6]),             
-                str(row[7])              
+                str(row[1]),             
+                f"{float(row[3]):.1f}", 
+                f"{float(row[4]):.1f}",  
+                str(row[5]),            
+                str(row[7]),       
+                str(row[8])          
             ])
 
         table = Table(table_data, colWidths=[25, 75, 45, 65, 50, 95, 125])

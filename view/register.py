@@ -2,7 +2,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QLineEdit, QPushButt
 from PySide6.QtCore import Qt, Signal
 
 class RegisterView(QWidget):
-    register_requested = Signal(str, str, str)
+    register_requested = Signal(str, str, str, str)  
     switch_to_login = Signal()
 
     def __init__(self):
@@ -19,6 +19,11 @@ class RegisterView(QWidget):
         title.setStyleSheet("font-size: 24px; font-weight: bold; margin-bottom: 20px;")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
+
+        self.full_name_input = QLineEdit()
+        self.full_name_input.setPlaceholderText("Nama Lengkap")
+        self.full_name_input.setFixedWidth(300)
+        layout.addWidget(self.full_name_input)
 
         self.username_input = QLineEdit()
         self.username_input.setPlaceholderText("Username")
@@ -51,12 +56,14 @@ class RegisterView(QWidget):
 
     def _on_register_clicked(self):
         self.register_requested.emit(
+            self.full_name_input.text(),
             self.username_input.text(), 
             self.password_input.text(), 
             self.confirm_input.text()
         )
 
     def clear_inputs(self):
+        self.full_name_input.clear()
         self.username_input.clear()
         self.password_input.clear()
         self.confirm_input.clear()

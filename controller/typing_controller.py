@@ -10,12 +10,13 @@ FALLBACK_QUOTES = [
 ]
 
 class TypingController:
-    def __init__(self, view, typing_view, model, user_id, username):
+    def __init__(self, view, typing_view, model, user_id, username, user_model):
         self.view = view
         self.typing_view = typing_view
         self.model = model
         self.user_id = user_id
         self.username = username
+        self.user_model = user_model
         self.api_worker = None
 
         self.typing_view.session_finished.connect(self._on_session_finished)
@@ -50,6 +51,7 @@ class TypingController:
                 self.user_id, self.username,
                 wpm, accuracy, duration, quote_text, author
             )
+            self.user_model.update_best_wpm(self.user_id, wpm)
 
         from view.result_dialog import ResultDialog
         dialog = ResultDialog(wpm, accuracy, duration, self.typing_view)
